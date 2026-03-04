@@ -1,0 +1,50 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Confirmation de suppression{% endblock %}
+
+{% block body %}
+
+<div class="d-flex justify-content-center mt-4">
+    <div class="card shadow-sm p-4" style="max-width: 550px; width: 100%;">
+
+        <h2 class="text-danger fw-bold mb-3">
+            <i class="bi bi-exclamation-triangle-fill"></i>
+            Confirmation de suppression
+        </h2>
+
+        <p class="fs-5">
+            Voulez-vous vraiment supprimer la consultation du
+            <strong>{{ consultation.date|date('d/m/Y') }}</strong> ?
+        </p>
+
+        <p class="text-muted">
+            Cette action est <strong>définitive</strong> et entraînera la suppression
+            de toutes les données associées.
+        </p>
+
+        <form method="post"
+              action="{{ path('consult_delete', {'id': consultation.id}) }}"
+              class="mt-4">
+
+            <input type="hidden" name="_token"
+                   value="{{ csrf_token('delete' ~ consultation.id) }}">
+
+            <div class="d-flex gap-2">
+                <button class="btn btn-danger">
+                    <i class="bi bi-trash"></i> Oui, supprimer
+                </button>
+
+                <a href="{{ path('consult_index') }}" class="btn btn-secondary">
+                    <i class="bi bi-arrow-left"></i> Annuler
+                </a>
+            </div>
+        </form>
+
+    </div>
+</div>
+
+{# Icônes Bootstrap #}
+<link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+{% endblock %}

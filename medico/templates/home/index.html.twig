@@ -1,0 +1,109 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil - Medico{% endblock %}
+
+{% block body %}
+
+<div class="p-5 mb-5 rounded-4 text-white"
+     style="background: linear-gradient(135deg, #3b7ddd, #5bc0f8); box-shadow: 0 8px 20px rgba(0,0,0,0.15);">
+
+    <div class="row align-items-center">
+        <div class="col-md-6">
+
+            <h1 class="display-4 fw-bold mb-4">Medico</h1>
+
+            <p class="fs-5 mb-4">
+                Une plateforme moderne et intuitive pour gérer vos consultations médicales et vos traitements.
+            </p>
+
+            {% if app.user %}
+                <a href="{{ path('consult_index') }}" class="btn btn-light btn-lg shadow-sm">
+                    <i class="bi bi-journal-medical"></i> Accéder à mes consultations
+                </a>
+            {% else %}
+                <a href="{{ path('app_login') }}" class="btn btn-light btn-lg me-2 shadow-sm">
+                    <i class="bi bi-box-arrow-in-right"></i> Connexion
+                </a>
+                <a href="{{ path('app_register') }}" class="btn btn-outline-light btn-lg shadow-sm">
+                    <i class="bi bi-person-plus"></i> Inscription
+                </a>
+            {% endif %}
+        </div>
+
+        <div class="col-md-6 text-center">
+            <img src="https://cdn-icons-png.flaticon.com/512/4807/4807695.png"
+                 alt="Illustration médicale"
+                 class="img-fluid animate-float"
+                 style="max-width: 420px;">
+        </div>
+    </div>
+</div>
+
+
+<div class="text-center mb-5">
+    <h2 class="fw-bold mb-2">Fonctionnalités principales</h2>
+    <p class="text-muted fs-5">Tout ce dont vous avez besoin pour une gestion médicale efficace.</p>
+</div>
+
+
+<div class="row text-center">
+
+    <div class="col-md-4 mb-4">
+        <div class="p-4 shadow-sm rounded-4 bg-white h-100 feature-card">
+            <img src="https://cdn-icons-png.flaticon.com/512/3209/3209265.png"
+                 class="mb-3"
+                 style="width: 80px;">
+            <h4 class="fw-bold">Consultations</h4>
+            <p class="text-muted">Suivi complet et historique détaillé des consultations.</p>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="p-4 shadow-sm rounded-4 bg-white h-100 feature-card">
+            <img src="https://cdn-icons-png.flaticon.com/512/2966/2966327.png"
+                 class="mb-3"
+                 style="width: 80px;">
+            <h4 class="fw-bold">Traitements</h4>
+            <p class="text-muted">Gestion des prescriptions, posologies et durées.</p>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="p-4 shadow-sm rounded-4 bg-white h-100 feature-card">
+            <img src="https://cdn-icons-png.flaticon.com/512/2965/2965567.png"
+                 class="mb-3"
+                 style="width: 80px;">
+            <h4 class="fw-bold">Utilisateurs</h4>
+            <p class="text-muted">Accès sécurisé selon le rôle : médecin, patient, administrateur.</p>
+        </div>
+    </div>
+
+</div>
+
+
+<style>
+    .animate-float {
+        animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(0px); }
+        50% { transform: translateY(-10px); }
+        100% { transform: translateY(0px); }
+    }
+
+    .feature-card {
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+    }
+</style>
+
+{# Icônes Bootstrap #}
+<link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+{% endblock %}

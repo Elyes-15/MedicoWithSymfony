@@ -1,0 +1,94 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouveau traitement{% endblock %}
+
+{% block body %}
+
+<h1 class="fw-bold text-primary mb-4">
+    <i class="bi bi-capsule"></i> Nouveau traitement
+</h1>
+
+<div class="card shadow-sm mx-auto" style="max-width: 800px;">
+    <div class="card-header bg-primary text-white">
+        <h4 class="mb-0"><i class="bi bi-file-medical"></i> Informations du traitement</h4>
+    </div>
+
+    <div class="card-body">
+
+        {{ form_start(form) }}
+
+       
+        <style>
+            .hidden-symfony-fields {
+                display: none !important;
+            }
+        </style>
+
+        <div class="row g-4">
+
+            <div class="col-md-6">
+                <label class="form-label fw-semibold"><i class="bi bi-capsule"></i> Médicament</label>
+                {{ form_widget(form.medicament, {'attr': {'class': 'form-control form-control-lg'}}) }}
+            </div>
+
+            <div class="col-md-3">
+                <label class="form-label fw-semibold"><i class="bi bi-123"></i> Quantité</label>
+                {{ form_widget(form.quantite, {'attr': {'class': 'form-control form-control-lg'}}) }}
+            </div>
+
+            <div class="col-md-3">
+                <label class="form-label fw-semibold"><i class="bi bi-box"></i> Contenant</label>
+                {{ form_widget(form.contenant, {'attr': {'class': 'form-control form-control-lg'}}) }}
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label fw-semibold"><i class="bi bi-clock-history"></i> Durée (jours)</label>
+                {{ form_widget(form.duree, {'attr': {'class': 'form-control form-control-lg'}}) }}
+            </div>
+
+            <div class="col-md-8">
+                <label class="form-label fw-semibold"><i class="bi bi-clipboard-check"></i> Posologie</label>
+                {{ form_widget(form.posologie, {
+                    'attr': {
+                        'class': 'form-control form-control-lg',
+                        'placeholder': 'Ex : 2 comprimés matin et soir'
+                    }
+                }) }}
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label fw-semibold"><i class="bi bi-calendar-event"></i> Date de début</label>
+                {{ form_widget(form.dateDebut, {'attr': {'class': 'form-control form-control-lg'}}) }}
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label fw-semibold"><i class="bi bi-calendar-check"></i> Date de fin</label>
+                {{ form_widget(form.dateFin, {'attr': {'class': 'form-control form-control-lg'}}) }}
+            </div>
+
+        </div>
+
+        <div class="hidden-symfony-fields">
+            {{ form_widget(form) }}
+        </div>
+
+        <div class="d-flex justify-content-end mt-4 gap-2">
+            <a href="{{ path('traitement_index', {consultId: consultation.id}) }}"
+               class="btn btn-secondary btn-lg">
+                <i class="bi bi-x-circle"></i> Annuler
+            </a>
+
+            <button type="submit" class="btn btn-success btn-lg">
+                <i class="bi bi-check-circle"></i> Enregistrer
+            </button>
+        </div>
+
+        {{ form_end(form) }}
+
+    </div>
+</div>
+
+<link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+{% endblock %}

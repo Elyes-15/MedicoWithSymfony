@@ -1,0 +1,55 @@
+{% extends 'base.html.twig' %}
+{% block title %}Mes traitements{% endblock %}
+
+{% block body %}
+
+<h1 class="fw-bold text-primary mb-4">
+    <i class="bi bi-capsule"></i> Mes traitements
+</h1>
+
+
+<h3 class="fw-semibold text-success mb-3">
+    <i class="bi bi-play-circle"></i> Traitements en cours
+</h3>
+
+<div class="card shadow-sm mb-4">
+    <ul class="list-group list-group-flush">
+        {% for t in ongoing %}
+            <li class="list-group-item">
+                <strong class="text-primary">{{ t.medicament }}</strong><br>
+                <span class="text-muted">Début :</span> {{ t.dateDebut|date('d/m/Y') }}<br>
+                <span class="text-muted">Fin prévue :</span> {{ t.dateFin|date('d/m/Y') }}
+            </li>
+        {% else %}
+            <li class="list-group-item text-center text-muted py-3">
+                <i class="bi bi-info-circle"></i> Aucun traitement en cours.
+            </li>
+        {% endfor %}
+    </ul>
+</div>
+
+
+<h3 class="fw-semibold text-secondary mb-3">
+    <i class="bi bi-clock-history"></i> Traitements passés
+</h3>
+
+<div class="card shadow-sm">
+    <ul class="list-group list-group-flush">
+        {% for t in past %}
+            <li class="list-group-item">
+                <strong class="text-primary">{{ t.medicament }}</strong><br>
+                <span class="text-muted">Début :</span> {{ t.dateDebut|date('d/m/Y') }}<br>
+                <span class="text-muted">Fin :</span> {{ t.dateFin|date('d/m/Y') }}
+            </li>
+        {% else %}
+            <li class="list-group-item text-center text-muted py-3">
+                <i class="bi bi-info-circle"></i> Aucun traitement passé.
+            </li>
+        {% endfor %}
+    </ul>
+</div>
+
+<link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+{% endblock %}

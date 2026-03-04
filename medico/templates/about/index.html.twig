@@ -1,0 +1,94 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}À propos - Medico{% endblock %}
+
+{% block body %}
+
+
+<div class="p-5 mb-5 rounded-4 text-white"
+     style="background: linear-gradient(135deg, #3b7ddd, #5bc0f8); box-shadow: 0 8px 20px rgba(0,0,0,0.15);">
+
+    <div class="row align-items-center">
+        <div class="col-md-6">
+            <h1 class="display-5 fw-bold mb-4">À propos de Medico</h1>
+
+            <p class="fs-5 mb-4">
+                Medico est une plateforme moderne conçue pour simplifier la gestion des consultations,
+                des traitements et du suivi patient. Ce projet a été développé dans le cadre du cours
+                <strong>Framework Web 2 – L3 Informatique, Université d'Orléans</strong>.
+            </p>
+        </div>
+
+        <div class="col-md-6 text-center">
+            <img src="https://cdn-icons-png.flaticon.com/512/13203/13203948.png"
+                 alt="Illustration médicale"
+                 class="img-fluid animate-float"
+                 style="max-width: 330px;">
+        </div>
+    </div>
+</div>
+
+{# --- SECTION WHY --- #}
+<div class="text-center mb-5">
+    <h2 class="fw-bold mb-2">Pourquoi Medico ?</h2>
+    <p class="text-muted fs-5">Une solution pensée pour les professionnels de santé et les patients.</p>
+</div>
+
+{# --- FEATURES --- #}
+<div class="row text-center">
+
+    <div class="col-md-4 mb-4">
+        <div class="p-4 shadow-sm rounded-4 bg-white h-100 feature-card">
+            <img src="https://cdn-icons-png.flaticon.com/512/4320/4320337.png"
+                 class="mb-3"
+                 style="width: 80px;">
+            <h4 class="fw-bold">Organisation simplifiée</h4>
+            <p class="text-muted">Une interface claire pour gérer efficacement les informations médicales.</p>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="p-4 shadow-sm rounded-4 bg-white h-100 feature-card">
+            <img src="https://cdn-icons-png.flaticon.com/512/2966/2966480.png"
+                 class="mb-3"
+                 style="width: 80px;">
+            <h4 class="fw-bold">Suivi intelligent</h4>
+            <p class="text-muted">Un suivi structuré des consultations et des traitements.</p>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="p-4 shadow-sm rounded-4 bg-white h-100 feature-card">
+            <img src="https://cdn-icons-png.flaticon.com/512/4320/4320332.png"
+                 class="mb-3"
+                 style="width: 80px;">
+            <h4 class="fw-bold">Sécurité des données</h4>
+            <p class="text-muted">Accès sécurisé selon le rôle : médecin, patient ou administrateur.</p>
+        </div>
+    </div>
+
+</div>
+
+{# --- SMALL CSS ANIMATIONS --- #}
+<style>
+    .animate-float {
+        animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(0px); }
+        50% { transform: translateY(-10px); }
+        100% { transform: translateY(0px); }
+    }
+
+    .feature-card {
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+    }
+</style>
+
+{% endblock %}

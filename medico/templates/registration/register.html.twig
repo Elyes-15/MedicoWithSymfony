@@ -1,0 +1,75 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Inscription - Medico{% endblock %}
+
+{% block body %}
+
+<div class="d-flex justify-content-center mt-5">
+    <div class="card shadow-lg p-4" style="max-width: 550px; width: 100%;">
+
+        <h2 class="fw-bold text-center text-primary mb-4">
+            <i class="bi bi-person-plus"></i> Créer un compte
+        </h2>
+
+        {{ form_start(registrationForm) }}
+
+            {% for field in registrationForm %}
+                {% if field.vars.name != '_token' %}
+                    <div class="mb-3">
+
+                        {{ form_label(field, null, {'label_attr': {'class': 'fw-semibold'}}) }}
+
+                        
+                        {% if 'choice' in field.vars.block_prefixes %}
+                            
+                            {% if field.vars.expanded %}
+                                {{ form_widget(field) }}
+                            {% else %}
+                                {{ form_widget(field, {'attr': {'class': 'form-select'}}) }}
+                            {% endif %}
+
+                        {% else %}
+                        
+                            {{ form_widget(field, {'attr': {'class': 'form-control'}}) }}
+                        {% endif %}
+
+                        <div class="text-danger">{{ form_errors(field) }}</div>
+                    </div>
+                {% endif %}
+            {% endfor %}
+
+            {{ form_rest(registrationForm) }}
+
+            <button type="submit" class="btn btn-primary w-100 mt-3">
+                <i class="bi bi-check-circle"></i> Valider l'inscription
+            </button>
+
+        {{ form_end(registrationForm) }}
+
+    </div>
+</div>
+
+<link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+{% block javascripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const checkboxes = document.querySelectorAll('input[name$="[roles][]"]');
+
+    checkboxes.forEach(cb => {
+        cb.addEventListener('change', function () {
+            if (this.checked) {
+                checkboxes.forEach(other => {
+                    if (other !== this) {
+                        other.checked = false;
+                    }
+                });
+            }
+        });
+    });
+});
+</script>
+{% endblock %}
+
+{% endblock %}

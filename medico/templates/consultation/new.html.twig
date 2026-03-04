@@ -1,0 +1,92 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouvelle consultation{% endblock %}
+
+{% block body %}
+
+<div class="d-flex justify-content-center mt-4">
+    <div class="card shadow-sm p-4" style="max-width: 650px; width: 100%;">
+
+        <h2 class="fw-bold text-success mb-4 d-flex align-items-center">
+            <i class="bi bi-plus-circle me-2"></i>
+            Nouvelle consultation
+        </h2>
+
+        {{ form_start(form) }}
+
+            
+            <div class="mb-3">
+                {{ form_label(form.age, "Âge du patient", {'label_attr': {'class': 'fw-semibold'}}) }}
+                {{ form_widget(form.age, {'attr': {'class': 'form-control', 'placeholder': 'Ex : 42'}}) }}
+
+                {% if form.age.vars.errors|length > 0 %}
+                    <div class="alert alert-danger mt-2 py-2">
+                        {{ form_errors(form.age) }}
+                    </div>
+                {% endif %}
+            </div>
+
+         
+            <div class="mb-3">
+                {{ form_label(form.patient, "Patient", {'label_attr': {'class': 'fw-semibold'}}) }}
+                {{ form_widget(form.patient, {'attr': {'class': 'form-select'}}) }}
+
+                {% if form.patient.vars.errors|length > 0 %}
+                    <div class="alert alert-danger mt-2 py-2">
+                        {{ form_errors(form.patient) }}
+                    </div>
+                {% endif %}
+            </div>
+
+            {% if form.medecin is defined %}
+                <div class="mb-3">
+                    {{ form_label(form.medecin, "Médecin", {'label_attr': {'class': 'fw-semibold'}}) }}
+                    {{ form_widget(form.medecin, {'attr': {'class': 'form-select'}}) }}
+
+                    {% if form.medecin.vars.errors|length > 0 %}
+                        <div class="alert alert-danger mt-2 py-2">
+                            {{ form_errors(form.medecin) }}
+                        </div>
+                    {% endif %}
+                </div>
+            {% endif %}
+
+            
+            <div class="mb-3">
+                {{ form_label(form.description, "Description de la consultation", {'label_attr': {'class': 'fw-semibold'}}) }}
+                {{ form_widget(form.description, {
+                    'attr': {
+                        'class': 'form-control',
+                        'rows': 4,
+                        'placeholder': 'Décrivez brièvement les symptômes, observations, etc.'
+                    }
+                }) }}
+
+                {% if form.description.vars.errors|length > 0 %}
+                    <div class="alert alert-danger mt-2 py-2">
+                        {{ form_errors(form.description) }}
+                    </div>
+                {% endif %}
+            </div>
+
+            <hr class="my-4">
+
+            <div class="d-flex gap-2 mt-3">
+                <button class="btn btn-success px-4">
+                    <i class="bi bi-check-circle"></i> Créer
+                </button>
+
+                <a href="{{ path('consult_index') }}" class="btn btn-outline-secondary px-4">
+                    <i class="bi bi-arrow-left"></i> Retour à la liste
+                </a>
+            </div>
+
+        {{ form_end(form) }}
+
+    </div>
+</div>
+
+<link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+{% endblock %}

@@ -1,0 +1,107 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Traitements de la consultation #{{ consultation.id }}{% endblock %}
+
+{% block body %}
+
+<h1 class="fw-bold text-primary mb-4">
+    <i class="bi bi-capsule"></i> Traitements de la consultation #{{ consultation.id }}
+</h1>
+
+<div class="card shadow-sm mb-4">
+    <div class="card-body p-0">
+
+        <ul class="list-group list-group-flush">
+            {% for t in traitements %}
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+
+                    <div>
+                        <a href="{{ path('traitement_show', {consultId: consultation.id, id: t.id}) }}"
+                           class="fw-semibold text-decoration-none text-primary">
+                            {{ t.medicament }}
+                        </a>
+                    </div>
+
+                    <div class="d-flex gap-2">
+
+                        {% if is_granted('ROLE_ADMIN') 
+                              or (is_granted('ROLE_MED') and consultation.medecin == app.user) %}
+                            
+                            <a href="{{ path('traitement_edit', {consultId: consultation.id, id: t.id}) }}"
+                               class="btn btn-sm btn-outline-warning">
+                                <i class="bi bi-pencil-square"></i>
+                            </a>
+
+                            <a href="{{ path('traitement_delete', {consultId: consultation.id, id: t.id}) }}"
+                               class="btn btn-sm btn-outline-danger">
+                                <i class="bi bi-trash"></i>
+                            </a>
+
+                        {% endif %}
+                    </div>
+
+                </li>
+            {% else %}
+                <li class="list-group-item text-center text-muted py-3">
+                    <i class="bi bi-info-circle"></i> Aucun traitement trouvé.
+                </li>
+            {% endfor %}
+        </ul>
+
+    </div>
+</div>
+
+{# --- PAGINATION --- #}
+{% if total_pages > 1 %}
+<nav class="mt-4">
+    <ul class="pagination justify-content-center">
+
+        <li class="page-item {% if current_page == 1 %}disabled{% endif %}">
+            <a class="page-link"
+               href="{{ path('traitement_index', { consultId: consultation.id, page: current_page - 1 }) }}">
+                Précédent
+            </a>
+        </li>
+
+        {% for p in 1..total_pages %}
+            <li class="page-item {% if p == current_page %}active{% endif %}">
+                <a class="page-link"
+                   href="{{ path('traitement_index', { consultId: consultation.id, page: p }) }}">
+                    {{ p }}
+                </a>
+            </li>
+        {% endfor %}
+
+        <li class="page-item {% if current_page == total_pages %}disabled{% endif %}">
+            <a class="page-link"
+               href="{{ path('traitement_index', { consultId: consultation.id, page: current_page + 1 }) }}">
+                Suivant
+            </a>
+        </li>
+
+    </ul>
+</nav>
+{% endif %}
+
+{# --- BOUTONS D'ACTION --- #}
+<div class="d-flex justify-content-between mt-4">
+
+    <a href="{{ path('consult_show', {id: consultation.id}) }}"
+       class="btn btn-secondary">
+        <i class="bi bi-arrow-left"></i> Retour à la consultation
+    </a>
+
+    {% if is_granted('ROLE_ADMIN') 
+          or (is_granted('ROLE_MED') and consultation.medecin == app.user) %}
+        <a href="{{ path('traitement_new', {consultId: consultation.id}) }}"
+           class="btn btn-success">
+            <i class="bi bi-plus-circle"></i> Ajouter un traitement
+        </a>
+    {% endif %}
+
+</div>
+
+<link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+{% endblock %}

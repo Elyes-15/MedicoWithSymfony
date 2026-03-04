@@ -1,0 +1,100 @@
+{% extends 'base.html.twig' %}
+{% block title %}Messagerie{% endblock %}
+{% block body %}
+
+<h1 class="fw-bold text-primary mb-4">
+    <i class="bi bi-envelope"></i> Messagerie
+</h1>
+
+
+<div class="card shadow-sm mb-4">
+    <div class="card-header bg-primary text-white">
+        <h5 class="mb-0"><i class="bi bi-inbox"></i> Messages reçus</h5>
+    </div>
+
+    <div class="card-body p-0">
+        {% if recus is empty %}
+            <p class="text-muted text-center py-3">Aucun message reçu.</p>
+        {% else %}
+        <table class="table table-hover mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>De</th>
+                    <th>Date</th>
+                    <th>Aperçu</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+            {% for m in recus %}
+                <tr {% if not m.lu %}class="table-warning fw-bold"{% endif %}>
+                    <td>
+                        {% if not m.lu %}
+                            <span class="badge bg-danger me-1">Nouveau</span>
+                        {% endif %}
+                        {{ m.expediteur.prenom }} {{ m.expediteur.nom }}
+                    </td>
+
+                    <td>{{ m.dateEnvoi|date('d/m/Y H:i') }}</td>
+
+                    <td>{{ m.contenu|slice(0,50) }}...</td>
+
+                    <td>
+                        <a href="{{ path('message_show', {id: m.id}) }}"
+                           class="btn btn-sm btn-primary">
+                            <i class="bi bi-eye"></i> Lire
+                        </a>
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        {% endif %}
+    </div>
+</div>
+
+
+<div class="card shadow-sm">
+    <div class="card-header bg-secondary text-white">
+        <h5 class="mb-0"><i class="bi bi-send"></i> Messages envoyés</h5>
+    </div>
+
+    <div class="card-body p-0">
+        {% if envoyes is empty %}
+            <p class="text-muted text-center py-3">Aucun message envoyé.</p>
+        {% else %}
+        <table class="table table-hover mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>À</th>
+                    <th>Date</th>
+                    <th>Aperçu</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+            {% for m in envoyes %}
+                <tr>
+                    <td>{{ m.destinataire.prenom }} {{ m.destinataire.nom }}</td>
+
+                    <td>{{ m.dateEnvoi|date('d/m/Y H:i') }}</td>
+
+                    <td>{{ m.contenu|slice(0,50) }}...</td>
+
+                    <td>
+                        <a href="{{ path('message_show', {id: m.id}) }}"
+                           class="btn btn-sm btn-outline-primary">
+                            <i class="bi bi-eye"></i> Lire
+                        </a>
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        {% endif %}
+    </div>
+</div>
+
+{% endblock %}

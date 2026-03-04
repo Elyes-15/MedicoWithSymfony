@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            color: #333;
+            margin: 30px;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 24px;
+            margin-bottom: 25px;
+            color: #2c3e50;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .info-block {
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .label {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+            font-size: 12px;
+        }
+
+        th {
+            background: #f0f4f8;
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: left;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        td {
+            border: 1px solid #ccc;
+            padding: 8px;
+        }
+
+        .footer {
+            margin-top: 40px;
+            font-size: 12px;
+            text-align: center;
+            color: #555;
+        }
+
+        .signature {
+            margin-top: 50px;
+            text-align: right;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Ordonnance Médicale</h1>
+
+<div class="info-block">
+    <p><span class="label">Médecin :</span> {{ medecin.nom }} {{ medecin.prenom }}</p>
+    <p><span class="label">Patient :</span> {{ patient.nom }} {{ patient.prenom }}</p>
+    <p><span class="label">Numéro SSN :</span> {{ patient.ssn }}</p>
+    <p><span class="label">Date de consultation :</span> {{ consultation.date|date('d/m/Y') }}</p>
+</div>
+
+<h3 style="margin-top: 30px; color: #2c3e50;">Traitements prescrits :</h3>
+
+<table>
+    <thead>
+        <tr>
+            <th>Médicament</th>
+            <th>Quantité</th>
+            <th>Contenant</th>
+            <th>Durée</th>
+            <th>Posologie</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for t in traitements %}
+        <tr>
+            <td>{{ t.medicament }}</td>
+            <td>{{ t.quantite }}</td>
+            <td>{{ t.contenant }}</td>
+            <td>{{ t.duree }} jours</td>
+            <td>{{ t.posologie }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<div class="signature">
+    <p><strong>Signature du médecin :</strong></p>
+    <p>______________________________</p>
+</div>
+
+<p class="footer">Usage strictement personnel – Document généré automatiquement par Medico.</p>
+
+</body>
+</html>
